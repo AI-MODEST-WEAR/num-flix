@@ -1,1 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>NUM FLIX | Movies & Entertainment</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+  <header class="navbar">
+    <a href="#" class="logo">NUM<span>FLIX</span></a>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#movies">Movies</a>
+      <a href="#categories">Categories</a>
+    </nav>
+
+    <button class="admin-btn" id="adminOpen">Admin</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">WELCOME TO NUM FLIX</p>
+        <h1>Unlimited Stories.<br><span>One Destination.</span></h1>
+        <p class="hero-text">
+          Discover movies, explore new stories and enjoy entertainment
+          in one place.
+        </p>
+        <a href="#movies" class="main-btn">Explore Movies</a>
+      </div>
+    </section>
+
+    <section class="movie-section" id="movies">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR ENTERTAINMENT HUB</p>
+          <h2>Explore Movies</h2>
+        </div>
+        <span id="movieCount">0 Movies</span>
+      </div>
+
+      <div class="tools">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search movies..."
+        >
+
+        <select id="categoryFilter">
+          <option value="All">All Categories</option>
+          <option value="Action">Action</option>
+          <option value="Drama">Drama</option>
+          <option value="Comedy">Comedy</option>
+          <option value="Romance">Romance</option>
+          <option value="Documentary">Documentary</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="movie-grid" id="movieGrid"></div>
+      <p class="empty-message" id="emptyMessage">No movies found.</p>
+    </section>
+
+    <section class="about" id="categories">
+      <p class="eyebrow">ABOUT NUM FLIX</p>
+      <h2>Entertainment Made Simple.</h2>
+      <p>
+        NUM FLIX brings your movie collection together in a simple,
+        modern and easy-to-use platform.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <h2 class="logo">NUM<span>FLIX</span></h2>
+    <p>© <span id="year"></span> NUM FLIX. All rights reserved.</p>
+    <p>Only authorised and licensed content is permitted.</p>
+  </footer>
+
+  <!-- Movie Player -->
+  <div class="modal" id="playerModal">
+    <div class="modal-content player-content">
+      <button class="close-btn" id="playerClose">&times;</button>
+      <h2 id="playerTitle">Movie title</h2>
+      <video id="moviePlayer" controls playsinline></video>
+      <p id="playerDescription"></p>
+    </div>
+  </div>
+
+  <!-- Admin Panel -->
+  <div class="modal" id="adminModal">
+    <div class="modal-content">
+      <button class="close-btn" id="adminClose">&times;</button>
+      <p class="eyebrow">NUM FLIX MANAGEMENT</p>
+      <h2>Add a Movie</h2>
+
+      <form id="movieForm">
+        <label for="movieTitle">Movie title</label>
+        <input id="movieTitle" type="text" required>
+
+        <label for="movieCategory">Category</label>
+        <select id="movieCategory" required>
+          <option value="Action">Action</option>
+          <option value="Drama">Drama</option>
+          <option value="Comedy">Comedy</option>
+          <option value="Romance">Romance</option>
+          <option value="Documentary">Documentary</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label for="movieYear">Release year</label>
+        <input id="movieYear" type="number" min="1900" max="2100">
+
+        <label for="moviePoster">Poster image URL</label>
+        <input id="moviePoster" type="url" placeholder="https://example.com/poster.jpg">
+
+        <label for="movieVideo">Video URL</label>
+        <input id="movieVideo" type="url" placeholder="https://example.com/movie.mp4" required>
+
+        <label for="movieDescription">Description</label>
+        <textarea id="movieDescription" rows="3"></textarea>
+
+        <button class="main-btn full-btn" type="submit">Add Movie</button>
+      </form>
+
+      <p class="admin-note">
+        Demo admin panel only. It has no secure admin authentication.
+        Do not publish private or unlicensed video links.
+      </p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
